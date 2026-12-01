@@ -1,0 +1,6 @@
+node_modules/
+test-results/
+playwright-report/
+
+# Grav generuje při běhu testů soukromé klíče do testovacích prostředí
+tests/e2e/env/*/config/*-private.php

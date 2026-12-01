@@ -1,0 +1,6 @@
+# Testovací prostředí: bez GTM, jen GA4 (žádná marketingová kategorie).
+enabled: true
+gtm_id: ''
+services:
+  ga4: true
+hide_from_bots: false

@@ -1,0 +1,82 @@
+enabled: true
+
+# ---------------------------------------------------------------------------
+# Google Tag Manager
+# ---------------------------------------------------------------------------
+# ID kontejneru ve tvaru GTM-XXXXXXX. Prázdné nebo neplatné ID = GTM se nevloží,
+# cookie lišta ale funguje dál (lze ji tak nasadit dřív, než existuje kontejner).
+gtm_id: ''
+
+# <noscript> iframe GTM za <body>. Bez JavaScriptu nejde udělit souhlas, takže
+# iframe by měřil bez něj. Výchozí: vypnuto.
+noscript_iframe: false
+
+# ---------------------------------------------------------------------------
+# Služby, které v GTM používáte. Do stránky NIC nevkládají – určují, co návštěvník
+# uvidí v liště (kategorie, tabulky cookies) a co se smaže při odvolání. Souhlas se dává
+# po kategoriích, jednotlivé služby se nepřepínají.
+# Kategorie bez zapnuté služby se v liště nezobrazí a její signály zůstanou „denied“.
+# ---------------------------------------------------------------------------
+# Katalog pluginu: ga4, clarity (statistické), google_ads, meta_pixel (marketingové).
+services:
+  ga4: true
+  clarity: false
+  google_ads: false
+  meta_pixel: false
+
+# Vlastní služby mimo katalog, např.:
+#   - key: hotjar                      # [a-z0-9_], objeví se v dataLayer consent_services
+#     name: Hotjar
+#     category: analytics              # analytics | marketing
+#     description: 'Mapy kliknutí.'    # jeden jazyk (pro všechny jazykové verze)
+#     cookies:
+#       - { name: '_hjSessionUser_*', expiration: '1 rok' }
+custom_services: []
+
+# ---------------------------------------------------------------------------
+# Google Consent Mode v2
+# ---------------------------------------------------------------------------
+consent_mode:
+  # Kolik ms mají tagy Googlu čekat na `consent update` u první návštěvy.
+  wait_for_update: 500
+  # Při odmítnutí reklamních cookies Google odstraní z požadavků identifikátory reklam.
+  ads_data_redaction: true
+  # Předávání gclid/dclid v URL, když reklamní cookies nejsou povolené.
+  url_passthrough: false
+
+# ---------------------------------------------------------------------------
+# Cookie lišta (orestbida/cookieconsent v3)
+# ---------------------------------------------------------------------------
+gui:
+  consent_layout: box          # box | box wide | box inline | cloud | cloud inline | bar | bar inline
+  consent_position: bottom right
+  preferences_layout: box      # box | bar | bar wide
+  # Tlačítka „Přijmout“ a „Odmítnout“ stejně výrazná (doporučení EDPB a ÚOOÚ).
+  equal_weight_buttons: true
+  flip_buttons: false
+
+# Zvýšení čísla vyžádá od všech návštěvníků nový souhlas (po změně kategorií nebo služeb).
+revision: 0
+
+cookie:
+  name: cc_cookie
+  expires_after_days: 182
+  # Další domény, na kterých se při odvolání souhlasu mažou analytické a marketingové cookies.
+  # GA4 s cookie_domain „auto“ zapisuje _ga na nejvyšší možnou doménu (např. .tul.cz),
+  # proto ji sem uveďte. Aktuální host se maže vždy.
+  clear_domains: []
+
+# Vzhled lišty napojený na tokeny tématu (assets/cookies-consent.css). Vypnout při vlastních stylech.
+theme_css: true
+
+# Nezobrazovat lištu robotům (Lighthouse, vyhledávače).
+hide_from_bots: true
+
+# ---------------------------------------------------------------------------
+# Texty a odkazy. Prázdná hodnota = výchozí text z languages.yaml pluginu.
+# ---------------------------------------------------------------------------
+privacy_url: ''
+contact_email: ''
+# Přepis titulku a popisu lišty pro konkrétní jazyk, např.:
+#   - { lang: cs, consent_title: 'Cookies na webu', consent_description: '…' }
+texts: []

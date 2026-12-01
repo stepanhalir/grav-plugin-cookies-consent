@@ -1,0 +1,13 @@
+# Normalize line endings in the repository.
+* text=auto eol=lf
+*.png binary
+
+# Development files stay out of GitHub release archives (and therefore out of GPM installs).
+/.gitattributes      export-ignore
+/.gitignore          export-ignore
+/.github             export-ignore
+/tests               export-ignore
+/package.json        export-ignore
+/package-lock.json   export-ignore
+/playwright.config.ts           export-ignore
+/playwright.pipeline.config.ts  export-ignore

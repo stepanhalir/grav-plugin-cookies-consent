@@ -1,0 +1,16 @@
+{
+  "name": "grav-plugin-cookies-consent",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Development tooling for the Cookies Consent Grav plugin (tests). Not part of the released package.",
+  "license": "MIT",
+  "scripts": {
+    "test:e2e": "playwright test",
+    "test:e2e:pipeline": "playwright test --config=playwright.pipeline.config.ts",
+    "test:smoke": "php tests/smoke.php"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.1"
+  }
+}

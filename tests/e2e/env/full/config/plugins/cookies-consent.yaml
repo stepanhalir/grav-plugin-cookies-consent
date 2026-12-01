@@ -1,0 +1,12 @@
+# Testovací prostředí Playwrightu (GRAV_ENVIRONMENT_PATH), skutečný config webu se nemění.
+enabled: true
+gtm_id: GTM-TEST123
+services:
+  ga4: true
+  clarity: false
+  google_ads: true
+  meta_pixel: false
+privacy_url: 'https://example.org/privacy'
+contact_email: 'info@example.org'
+# Playwright nastavuje navigator.webdriver, s hide_from_bots by se lišta nezobrazila.
+hide_from_bots: false

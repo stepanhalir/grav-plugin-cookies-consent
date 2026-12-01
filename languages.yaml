@@ -1,0 +1,197 @@
+# Texty cookie lišty. PHP z nich skládá `translations.<jazyk>` pro CookieConsent v3
+# (https://cookieconsent.orestbida.com/reference/configuration-reference.html#translation):
+#
+#   TRANSLATION    tlačítka a titulky obou oken (struktura 1:1 jako v CookieConsent)
+#   SECTION_*      úvodní sekce, nezbytné cookies, „Více informací“
+#   CATEGORY       sekce kategorií – zobrazí se jen kategorie, ve které je zapnutá aspoň jedna služba
+#   SERVICES       popis služby a jejích cookies (klíč = klíč služby v katalogu pluginu)
+#
+# Zástupné symboly dosazuje PHP z configu pluginu:
+#   {privacy_link}  odkaz na zásady ochrany osobních údajů (privacy_url), prázdné = nic
+#   {contact_link}  mailto odkaz (contact_email); sekce bez textu se vynechá
+# Prázdná doména u cookie = aktuální host (doplní JS). Vyplněná = cookie třetí strany (jen informace).
+#
+# Přepis pro konkrétní web bez úpravy pluginu: user/languages/<jazyk>.yaml se stejnými klíči.
+
+cs:
+  PLUGIN_COOKIES_CONSENT:
+    SETTINGS_LINK: 'Nastavení cookies'
+    PRIVACY_LINK: 'Zásady ochrany osobních údajů'
+    NEW_WINDOW: '(otevře se v novém okně)'
+    EXTERNAL_NEW_WINDOW: '(externí web, otevře se v novém okně)'
+    TRANSLATION:
+      consentModal:
+        title: 'Nastavení soukromí'
+        description: 'Používáme cookies, abychom vám usnadnili prohlížení a mohli web dál zlepšovat. Statistické a marketingové cookies použijeme jen s vaším souhlasem, který můžete kdykoli změnit.'
+        acceptAllBtn: 'Přijmout vše'
+        acceptNecessaryBtn: 'Odmítnout'
+        showPreferencesBtn: 'Podrobné nastavení'
+        footer: '{privacy_link}'
+      preferencesModal:
+        title: 'Podrobné nastavení cookies'
+        acceptAllBtn: 'Přijmout vše'
+        acceptNecessaryBtn: 'Odmítnout vše'
+        savePreferencesBtn: 'Uložit nastavení'
+        closeIconLabel: 'Zavřít nastavení'
+        serviceCounterLabel: 'služba|služby'
+    TABLE_HEADERS: { name: 'Název', domain: 'Doména', expiration: 'Platnost', desc: 'Popis' }
+    SECTION_INTRO:
+      title: 'Použití cookies'
+      description: 'Nezbytné cookies potřebuje web ke správnému fungování. Ostatní nám s vaším souhlasem pomáhají měřit návštěvnost a zlepšovat obsah. Souhlas můžete kdykoli změnit odkazem „Nastavení cookies“ v patičce webu. {privacy_link}'
+    SECTION_NECESSARY:
+      title: 'Nezbytné cookies'
+      description: 'Zajišťují základní funkce webu, například zapamatování vašeho nastavení cookies. Nelze je vypnout.'
+      cookies:
+        - { name: 'cc_cookie', domain: '', expiration: '6 měsíců', desc: 'Uchovává vaše rozhodnutí o cookies.' }
+        - { name: 'grav-site-*', domain: '', expiration: 'do konce relace', desc: 'Relace redakčního systému Grav, potřebná pro formuláře a bezpečnost.' }
+    SECTION_MORE:
+      title: 'Více informací'
+      description: 'S dotazy k cookies a ochraně osobních údajů se obraťte na {contact_link}.'
+    CATEGORY:
+      analytics:
+        title: 'Statistické cookies'
+        description: 'Anonymně měří, jak se na webu pohybujete. Pomáhají nám zjistit, co funguje a co zlepšit.'
+      marketing:
+        title: 'Marketingové cookies'
+        description: 'Umožňují měřit účinnost kampaní a zobrazovat relevantní obsah i na jiných webech.'
+    SERVICES:
+      ga4:
+        cookies:
+          - { name: '_ga', domain: '', expiration: '2 roky', desc: 'Rozlišuje návštěvníky.' }
+          - { name: '_ga_*', domain: '', expiration: '2 roky', desc: 'Uchovává stav relace.' }
+      clarity:
+        cookies:
+          - { name: '_clck', domain: '', expiration: '1 rok', desc: 'Uchovává ID návštěvníka a jeho nastavení pro Clarity.' }
+          - { name: '_clsk', domain: '', expiration: '1 den', desc: 'Spojuje zobrazení stránek do jednoho záznamu relace.' }
+          - { name: 'CLID', domain: 'www.clarity.ms', expiration: '1 rok', desc: 'Rozlišuje návštěvníky napříč weby, které používají Clarity.' }
+          - { name: 'MUID', domain: '.bing.com', expiration: '1 rok', desc: 'Identifikátor prohlížeče služeb Microsoftu.' }
+      google_ads:
+        cookies:
+          - { name: '_gcl_*', domain: '', expiration: '3 měsíce', desc: 'Propojuje návštěvy s reklamními kampaněmi a měří konverze.' }
+          - { name: 'IDE', domain: '.doubleclick.net', expiration: '13 měsíců', desc: 'Zobrazování a vyhodnocování reklam Googlu.' }
+      meta_pixel:
+        cookies:
+          - { name: '_fbp', domain: '', expiration: '3 měsíce', desc: 'Rozlišuje návštěvníky pro reklamy na Facebooku a Instagramu.' }
+          - { name: '_fbc', domain: '', expiration: '3 měsíce', desc: 'Uchovává identifikátor kliknutí na reklamu.' }
+
+de:
+  PLUGIN_COOKIES_CONSENT:
+    SETTINGS_LINK: 'Cookie-Einstellungen'
+    PRIVACY_LINK: 'Datenschutzerklärung'
+    NEW_WINDOW: '(öffnet in neuem Fenster)'
+    EXTERNAL_NEW_WINDOW: '(externe Website, öffnet in neuem Fenster)'
+    TRANSLATION:
+      consentModal:
+        title: 'Datenschutzeinstellungen'
+        description: 'Wir verwenden Cookies, um Ihnen die Nutzung der Website zu erleichtern und sie weiter zu verbessern. Statistik- und Marketing-Cookies setzen wir nur mit Ihrer Einwilligung, die Sie jederzeit ändern können.'
+        acceptAllBtn: 'Alle akzeptieren'
+        acceptNecessaryBtn: 'Ablehnen'
+        showPreferencesBtn: 'Einstellungen'
+        footer: '{privacy_link}'
+      preferencesModal:
+        title: 'Cookie-Einstellungen'
+        acceptAllBtn: 'Alle akzeptieren'
+        acceptNecessaryBtn: 'Alle ablehnen'
+        savePreferencesBtn: 'Einstellungen speichern'
+        closeIconLabel: 'Einstellungen schließen'
+        serviceCounterLabel: 'Dienst|Dienste'
+    TABLE_HEADERS: { name: 'Name', domain: 'Domain', expiration: 'Laufzeit', desc: 'Beschreibung' }
+    SECTION_INTRO:
+      title: 'Verwendung von Cookies'
+      description: 'Notwendige Cookies braucht die Website, um richtig zu funktionieren. Andere helfen uns mit Ihrer Einwilligung, Besuche zu messen und Inhalte zu verbessern. Ihre Einwilligung können Sie jederzeit über den Link „Cookie-Einstellungen“ in der Fußzeile ändern. {privacy_link}'
+    SECTION_NECESSARY:
+      title: 'Notwendige Cookies'
+      description: 'Sie sichern grundlegende Funktionen der Website, zum Beispiel das Speichern Ihrer Cookie-Einstellungen. Sie können nicht deaktiviert werden.'
+      cookies:
+        - { name: 'cc_cookie', domain: '', expiration: '6 Monate', desc: 'Speichert Ihre Cookie-Entscheidung.' }
+        - { name: 'grav-site-*', domain: '', expiration: 'bis Sitzungsende', desc: 'Sitzung des Redaktionssystems Grav, nötig für Formulare und Sicherheit.' }
+    SECTION_MORE:
+      title: 'Weitere Informationen'
+      description: 'Bei Fragen zu Cookies und zum Datenschutz wenden Sie sich an {contact_link}.'
+    CATEGORY:
+      analytics:
+        title: 'Statistik-Cookies'
+        description: 'Messen anonym, wie Sie sich auf der Website bewegen. So erfahren wir, was funktioniert und was wir verbessern können.'
+      marketing:
+        title: 'Marketing-Cookies'
+        description: 'Ermöglichen es, die Wirkung von Kampagnen zu messen und relevante Inhalte auch auf anderen Websites anzuzeigen.'
+    SERVICES:
+      ga4:
+        cookies:
+          - { name: '_ga', domain: '', expiration: '2 Jahre', desc: 'Unterscheidet Besucher.' }
+          - { name: '_ga_*', domain: '', expiration: '2 Jahre', desc: 'Speichert den Sitzungsstatus.' }
+      clarity:
+        cookies:
+          - { name: '_clck', domain: '', expiration: '1 Jahr', desc: 'Speichert die Besucher-ID und Einstellungen für Clarity.' }
+          - { name: '_clsk', domain: '', expiration: '1 Tag', desc: 'Fasst Seitenaufrufe zu einer Sitzungsaufzeichnung zusammen.' }
+          - { name: 'CLID', domain: 'www.clarity.ms', expiration: '1 Jahr', desc: 'Unterscheidet Besucher über Websites hinweg, die Clarity nutzen.' }
+          - { name: 'MUID', domain: '.bing.com', expiration: '1 Jahr', desc: 'Browser-Kennung der Microsoft-Dienste.' }
+      google_ads:
+        cookies:
+          - { name: '_gcl_*', domain: '', expiration: '3 Monate', desc: 'Verknüpft Besuche mit Werbekampagnen und misst Conversions.' }
+          - { name: 'IDE', domain: '.doubleclick.net', expiration: '13 Monate', desc: 'Ausspielung und Auswertung von Google-Anzeigen.' }
+      meta_pixel:
+        cookies:
+          - { name: '_fbp', domain: '', expiration: '3 Monate', desc: 'Unterscheidet Besucher für Werbung auf Facebook und Instagram.' }
+          - { name: '_fbc', domain: '', expiration: '3 Monate', desc: 'Speichert die Kennung eines Anzeigenklicks.' }
+
+en:
+  PLUGIN_COOKIES_CONSENT:
+    SETTINGS_LINK: 'Cookie settings'
+    PRIVACY_LINK: 'Privacy policy'
+    NEW_WINDOW: '(opens in a new window)'
+    EXTERNAL_NEW_WINDOW: '(external website, opens in a new window)'
+    TRANSLATION:
+      consentModal:
+        title: 'Privacy settings'
+        description: 'We use cookies to make browsing easier and to keep improving this website. Statistics and marketing cookies are only used with your consent, which you can change at any time.'
+        acceptAllBtn: 'Accept all'
+        acceptNecessaryBtn: 'Reject'
+        showPreferencesBtn: 'Manage preferences'
+        footer: '{privacy_link}'
+      preferencesModal:
+        title: 'Cookie preferences'
+        acceptAllBtn: 'Accept all'
+        acceptNecessaryBtn: 'Reject all'
+        savePreferencesBtn: 'Save preferences'
+        closeIconLabel: 'Close preferences'
+        serviceCounterLabel: 'service|services'
+    TABLE_HEADERS: { name: 'Name', domain: 'Domain', expiration: 'Expiration', desc: 'Description' }
+    SECTION_INTRO:
+      title: 'Cookie usage'
+      description: 'Necessary cookies are required for the website to work. With your consent, other cookies help us measure traffic and improve content. You can change your consent at any time via the “Cookie settings” link in the footer. {privacy_link}'
+    SECTION_NECESSARY:
+      title: 'Necessary cookies'
+      description: 'They provide basic functions of the website, such as remembering your cookie choice. They cannot be switched off.'
+      cookies:
+        - { name: 'cc_cookie', domain: '', expiration: '6 months', desc: 'Stores your cookie choice.' }
+        - { name: 'grav-site-*', domain: '', expiration: 'session', desc: 'Grav CMS session, needed for forms and security.' }
+    SECTION_MORE:
+      title: 'More information'
+      description: 'For questions about cookies and data protection, contact {contact_link}.'
+    CATEGORY:
+      analytics:
+        title: 'Statistics cookies'
+        description: 'Anonymously measure how you move around the website, so we learn what works and what to improve.'
+      marketing:
+        title: 'Marketing cookies'
+        description: 'Allow us to measure the effectiveness of campaigns and show relevant content on other websites.'
+    SERVICES:
+      ga4:
+        cookies:
+          - { name: '_ga', domain: '', expiration: '2 years', desc: 'Distinguishes visitors.' }
+          - { name: '_ga_*', domain: '', expiration: '2 years', desc: 'Stores session state.' }
+      clarity:
+        cookies:
+          - { name: '_clck', domain: '', expiration: '1 year', desc: 'Stores the Clarity visitor ID and preferences.' }
+          - { name: '_clsk', domain: '', expiration: '1 day', desc: 'Connects page views into a single session recording.' }
+          - { name: 'CLID', domain: 'www.clarity.ms', expiration: '1 year', desc: 'Identifies visitors across websites that use Clarity.' }
+          - { name: 'MUID', domain: '.bing.com', expiration: '1 year', desc: 'Browser identifier used by Microsoft services.' }
+      google_ads:
+        cookies:
+          - { name: '_gcl_*', domain: '', expiration: '3 months', desc: 'Links visits to ad campaigns and measures conversions.' }
+          - { name: 'IDE', domain: '.doubleclick.net', expiration: '13 months', desc: 'Serving and measuring Google ads.' }
+      meta_pixel:
+        cookies:
+          - { name: '_fbp', domain: '', expiration: '3 months', desc: 'Distinguishes visitors for ads on Facebook and Instagram.' }
+          - { name: '_fbc', domain: '', expiration: '3 months', desc: 'Stores the ad click identifier.' }

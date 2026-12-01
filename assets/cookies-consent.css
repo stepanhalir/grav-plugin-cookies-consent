@@ -1,0 +1,124 @@
+/*
+ * Cookies Consent – vzhled lišty napojený na design tokeny tématu.
+ *
+ * Mimo @layer záměrně: styly knihovny i tyto přepisy tak vyhrají nad vrstvenými styly tématu
+ * (reset, base), které by jinak rozbily tlačítka a přepínače lišty.
+ * Tokeny tématu (--color-primary, --font-sans…) mají náhradní hodnoty, soubor funguje
+ * i v tématu, které je nedefinuje. Vypnutí: theme_css: false v configu pluginu.
+ */
+#cc-main {
+  --cc-font-family: var(--font-sans, system-ui, sans-serif);
+  --cc-bg: var(--color-bg, #fff);
+  --cc-primary-color: var(--color-text, #1b1b1b);
+  --cc-secondary-color: var(--color-text, #1b1b1b);
+  --cc-link-color: var(--color-text, #1b1b1b);
+
+  --cc-btn-primary-bg: var(--color-primary, #44515b);
+  --cc-btn-primary-color: var(--color-text-inverse, #fff);
+  --cc-btn-primary-border-color: var(--cc-btn-primary-bg);
+  --cc-btn-primary-hover-bg: var(--color-ink-deep, #1f282d);
+  --cc-btn-primary-hover-color: var(--color-text-inverse, #fff);
+  --cc-btn-primary-hover-border-color: var(--cc-btn-primary-hover-bg);
+
+  --cc-btn-secondary-bg: var(--color-bg-alt, #f1f5f5);
+  --cc-btn-secondary-color: var(--color-text, #1b1b1b);
+  --cc-btn-secondary-border-color: var(--color-primary, #44515b);
+  --cc-btn-secondary-hover-bg: var(--color-gray, #d2d2d2);
+  --cc-btn-secondary-hover-color: var(--color-text, #1b1b1b);
+  --cc-btn-secondary-hover-border-color: var(--color-primary, #44515b);
+  --cc-btn-border-radius: var(--radius-btn, 0.5rem);
+
+  --cc-toggle-on-bg: var(--color-primary, #44515b);
+  --cc-toggle-off-bg: #5f6b72;
+  --cc-toggle-readonly-bg: var(--color-gray, #d2d2d2);
+  --cc-toggle-readonly-knob-bg: #fff;
+  --cc-toggle-readonly-knob-icon-color: #44515b;
+
+  --cc-cookie-category-block-bg: var(--color-bg-alt, #f1f5f5);
+  --cc-cookie-category-block-border: var(--color-bg-alt, #f1f5f5);
+  --cc-cookie-category-block-hover-bg: #e4ecec;
+  --cc-cookie-category-block-hover-border: #e4ecec;
+  --cc-cookie-category-expanded-block-hover-bg: #e4ecec;
+  --cc-separator-border-color: var(--color-gray, #d2d2d2);
+  --cc-footer-bg: var(--color-bg-alt, #f1f5f5);
+  --cc-footer-color: var(--color-text, #1b1b1b);
+  --cc-footer-border-color: var(--color-gray, #d2d2d2);
+  --cc-overlay-bg: rgb(31 40 45 / 0.7);
+  --cc-modal-border-radius: var(--radius-btn, 0.75rem);
+}
+
+/* Odkazy v liště podtržené – nesmí se rozlišovat jen barvou (WCAG 1.4.1). */
+#cc-main a,
+#cc-main .cc__link {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  background-image: none;
+}
+
+/* Viditelný focus stejně jako na webu (3 px, odsazení 3 px). */
+#cc-main :focus-visible {
+  outline: 3px solid var(--color-focus, #44515b);
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+/* Tlačítka v tmavém pozadí přepínače potřebují světlý focus. */
+#cc-main .section__toggle:focus-visible ~ .toggle__icon,
+#cc-main .pm__section-title:focus-visible {
+  outline: 3px solid var(--color-focus, #44515b);
+  outline-offset: 3px;
+}
+
+/* Cílová plocha tlačítek min. 44 px. */
+#cc-main .cm__btn,
+#cc-main .pm__btn,
+#cc-main .pm__close-btn,
+#cc-main .cm__close {
+  min-block-size: 44px;
+}
+
+#cc-main .cm__btn {
+  border: none;
+}
+
+#cc-main .cm__footer {
+  padding: 0.75em 0;
+}
+
+#cc-main .pm__close-btn {
+  min-inline-size: 44px;
+}
+
+/* Omezený pohyb: žádné animace lišty. */
+@media (prefers-reduced-motion: reduce) {
+  #cc-main {
+    --cc-modal-transition-duration: 0s;
+  }
+
+  #cc-main *,
+  #cc-main *::before,
+  #cc-main *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+  }
+}
+
+/* Vypnuté animace přepínačem na webu (html[data-motion="paused"]). */
+html[data-motion="paused"] #cc-main {
+  --cc-modal-transition-duration: 0s;
+}
+
+/* Režim vysokého kontrastu: obrysy oken, tlačítek a přepínačů. */
+@media (forced-colors: active) {
+  #cc-main .cm,
+  #cc-main .pm,
+  #cc-main .cm__btn,
+  #cc-main .pm__btn,
+  #cc-main .toggle__icon {
+    border: 1px solid CanvasText;
+  }
+
+  #cc-main .section__toggle:checked ~ .toggle__icon {
+    background: Highlight;
+  }
+}

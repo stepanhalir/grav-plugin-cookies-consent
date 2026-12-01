@@ -1,0 +1,307 @@
+name: Cookies Consent
+slug: cookies-consent
+type: plugin
+version: 1.0.0
+description: 'Google Tag Manager with Google Consent Mode v2 and the orestbida/cookieconsent v3 banner. Set the GTM container and banner options here, measurement tags in GTM.'
+icon: cookie-bite
+author:
+  name: 'Stepan Halir'
+  url: https://github.com/stepanhalir
+homepage: https://github.com/stepanhalir/grav-plugin-cookies-consent
+docs: https://github.com/stepanhalir/grav-plugin-cookies-consent/blob/main/README.md
+readme: https://github.com/stepanhalir/grav-plugin-cookies-consent/blob/main/README.md
+bugs: https://github.com/stepanhalir/grav-plugin-cookies-consent/issues
+keywords: cookies, consent, cookie banner, gdpr, gtm, google tag manager, consent mode
+license: MIT
+compatibility:
+  grav: ['2.0']
+
+dependencies:
+  - { name: grav, version: '>=2.0' }
+
+form:
+  validation: strict
+  fields:
+    enabled:
+      type: toggle
+      label: PLUGIN_ADMIN.PLUGIN_STATUS
+      highlight: 1
+      default: 1
+      options:
+        1: PLUGIN_ADMIN.ENABLED
+        0: PLUGIN_ADMIN.DISABLED
+      validate:
+        type: bool
+
+    gtm_section:
+      type: section
+      title: 'Google Tag Manager'
+      underline: true
+
+    gtm_id:
+      type: text
+      label: 'ID kontejneru GTM'
+      placeholder: GTM-XXXXXXX
+      help: 'Prázdné = GTM se nevloží, cookie lišta funguje dál. Měřicí tagy (GA4, Clarity…) se nastavují v GTM.'
+      validate:
+        pattern: '^\s*([Gg][Tt][Mm]-[A-Za-z0-9]{4,12})?\s*$'
+        message: 'ID musí mít tvar GTM-XXXXXXX.'
+
+    noscript_iframe:
+      type: toggle
+      label: '<noscript> iframe GTM'
+      help: 'Bez JavaScriptu nelze udělit souhlas, iframe by tedy měřil bez něj. Doporučeno nechat vypnuté.'
+      highlight: 0
+      default: 0
+      options:
+        1: PLUGIN_ADMIN.ENABLED
+        0: PLUGIN_ADMIN.DISABLED
+      validate:
+        type: bool
+
+    services_section:
+      type: section
+      title: 'Služby v GTM'
+      text: 'Zaškrtněte nástroje, které v GTM skutečně používáte. Do stránky nic nevkládají – určují, co návštěvník uvidí v cookie liště a co se smaže při odvolání souhlasu. Kategorie bez služby se v liště nezobrazí.'
+      underline: true
+
+    services:
+      type: checkboxes
+      label: 'Služby z katalogu'
+      use: keys
+      default:
+        ga4: true
+        clarity: false
+        google_ads: false
+        meta_pixel: false
+      options:
+        ga4: 'Google Analytics 4 (statistické)'
+        clarity: 'Microsoft Clarity (statistické)'
+        google_ads: 'Google Ads (marketingové)'
+        meta_pixel: 'Meta Pixel (marketingové)'
+
+    custom_services:
+      type: list
+      label: 'Vlastní služby'
+      help: 'Nástroj mimo katalog. Klíč se objeví v dataLayer v proměnné consent_services. Popis a platnost cookies jsou v jednom jazyce pro všechny jazykové verze.'
+      fields:
+        .key:
+          type: text
+          label: 'Klíč'
+          placeholder: hotjar
+          validate:
+            required: true
+            pattern: '^[a-z0-9_]{2,32}$'
+            message: 'Malá písmena bez diakritiky, číslice a podtržítko.'
+        .name:
+          type: text
+          label: 'Název'
+          placeholder: Hotjar
+          validate:
+            required: true
+        .category:
+          type: select
+          label: 'Kategorie'
+          default: analytics
+          options:
+            analytics: 'Statistické'
+            marketing: 'Marketingové'
+        .description:
+          type: text
+          label: 'Popis'
+        .cookies:
+          type: list
+          label: 'Cookies'
+          fields:
+            .name:
+              type: text
+              label: 'Název cookie (* = libovolné znaky)'
+              validate:
+                required: true
+                pattern: '^[A-Za-z0-9_.*-]+$'
+            .domain:
+              type: text
+              label: 'Doména třetí strany (prázdné = tento web)'
+            .expiration:
+              type: text
+              label: 'Platnost'
+
+    consent_section:
+      type: section
+      title: 'Google Consent Mode v2'
+      underline: true
+
+    consent_mode.wait_for_update:
+      type: number
+      label: 'wait_for_update (ms)'
+      help: 'Jak dlouho mají tagy Googlu při první návštěvě čekat na rozhodnutí z lišty.'
+      default: 500
+      validate:
+        type: int
+        min: 0
+        max: 5000
+
+    consent_mode.ads_data_redaction:
+      type: toggle
+      label: 'ads_data_redaction'
+      help: 'Při odmítnutí marketingu odstraní z požadavků Googlu reklamní identifikátory.'
+      highlight: 1
+      default: 1
+      options:
+        1: PLUGIN_ADMIN.YES
+        0: PLUGIN_ADMIN.NO
+      validate:
+        type: bool
+
+    consent_mode.url_passthrough:
+      type: toggle
+      label: 'url_passthrough'
+      help: 'Předává gclid/dclid v odkazech, když reklamní cookies nejsou povolené. Jen pro weby s Google Ads.'
+      highlight: 0
+      default: 0
+      options:
+        1: PLUGIN_ADMIN.YES
+        0: PLUGIN_ADMIN.NO
+      validate:
+        type: bool
+
+    gui_section:
+      type: section
+      title: 'Cookie lišta'
+      underline: true
+
+    gui.consent_layout:
+      type: select
+      label: 'Vzhled lišty'
+      default: box
+      options:
+        box: 'Box'
+        'box wide': 'Box – široký'
+        'box inline': 'Box – tlačítka vedle sebe'
+        cloud: 'Cloud'
+        'cloud inline': 'Cloud – tlačítka vedle sebe'
+        bar: 'Pruh přes celou šířku'
+        'bar inline': 'Pruh – tlačítka vedle sebe'
+
+    gui.consent_position:
+      type: select
+      label: 'Umístění lišty'
+      default: 'bottom right'
+      options:
+        'bottom right': 'Dole vpravo'
+        'bottom left': 'Dole vlevo'
+        'bottom center': 'Dole uprostřed'
+        'middle center': 'Uprostřed'
+        'top center': 'Nahoře uprostřed'
+
+    gui.preferences_layout:
+      type: select
+      label: 'Vzhled podrobného nastavení'
+      default: box
+      options:
+        box: 'Okno'
+        bar: 'Boční panel'
+        'bar wide': 'Široký boční panel'
+
+    gui.equal_weight_buttons:
+      type: toggle
+      label: 'Stejně výrazná tlačítka'
+      help: '„Přijmout vše“ a „Odmítnout“ vypadají stejně (doporučení EDPB a ÚOOÚ).'
+      highlight: 1
+      default: 1
+      options:
+        1: PLUGIN_ADMIN.YES
+        0: PLUGIN_ADMIN.NO
+      validate:
+        type: bool
+
+    gui.flip_buttons:
+      type: toggle
+      label: 'Prohodit pořadí tlačítek'
+      highlight: 0
+      default: 0
+      options:
+        1: PLUGIN_ADMIN.YES
+        0: PLUGIN_ADMIN.NO
+      validate:
+        type: bool
+
+    theme_css:
+      type: toggle
+      label: 'Vzhled podle tématu webu'
+      help: 'Barvy, písmo a focus lišty podle design tokenů tématu (assets/cookies-consent.css). Vypnout při vlastních stylech v tématu.'
+      highlight: 1
+      default: 1
+      options:
+        1: PLUGIN_ADMIN.YES
+        0: PLUGIN_ADMIN.NO
+      validate:
+        type: bool
+
+    revision:
+      type: number
+      label: 'Revize souhlasu'
+      help: 'Zvýšením čísla se všem návštěvníkům znovu zobrazí lišta (po změně kategorií nebo služeb).'
+      default: 0
+      validate:
+        type: int
+        min: 0
+
+    cookie.clear_domains:
+      type: array
+      label: 'Další domény pro mazání cookies'
+      help: 'Např. .tul.cz – GA4 s cookie_domain „auto“ zapisuje _ga na nejvyšší doménu. Aktuální host se maže vždy.'
+      value_only: true
+      placeholder_value: '.example.cz'
+
+    hide_from_bots:
+      type: toggle
+      label: 'Skrýt lištu robotům'
+      highlight: 1
+      default: 1
+      options:
+        1: PLUGIN_ADMIN.YES
+        0: PLUGIN_ADMIN.NO
+      validate:
+        type: bool
+
+    texts_section:
+      type: section
+      title: 'Texty a odkazy'
+      underline: true
+
+    privacy_url:
+      type: text
+      label: 'URL zásad ochrany osobních údajů'
+      placeholder: 'https://…'
+      help: 'Zobrazí se v patičce lišty a v podrobném nastavení. Prázdné = odkaz se nezobrazí.'
+      validate:
+        pattern: '^\s*((https?:)?/.*)?$'
+        message: 'Zadejte adresu začínající https:// nebo /.'
+
+    contact_email:
+      type: text
+      label: 'Kontaktní e-mail'
+      help: 'Pro sekci „Více informací“. Prázdné = sekce se nezobrazí.'
+      validate:
+        type: email
+
+    texts:
+      type: list
+      label: 'Vlastní titulek a popis lišty'
+      help: 'Nepovinné. Prázdné pole = výchozí text pluginu.'
+      fields:
+        .lang:
+          type: text
+          label: 'Jazyk (kód)'
+          placeholder: cs
+          validate:
+            required: true
+            pattern: '^[a-z]{2}(-[a-z]{2})?$'
+        .consent_title:
+          type: text
+          label: 'Titulek'
+        .consent_description:
+          type: textarea
+          label: 'Popis'
+          rows: 3

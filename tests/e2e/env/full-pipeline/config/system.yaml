@@ -1,0 +1,10 @@
+# Jako „full“, ale s produkčním spojováním a minifikací CSS/JS (npm run test:e2e:pipeline).
+assets:
+  css_pipeline: true
+  css_minify: true
+  js_pipeline: true
+  js_minify: true
+twig:
+  debug: false
+errors:
+  display: 0
